@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minimax-music3-rvq-reference-audio"
+version = "0.1.0"
+description = "Experimental RVQ reference-audio conditioning for MiniMax Music 3"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "huggingface-hub>=0.34.0",
+  "safetensors>=0.5.0",
+  "soundfile>=0.12.1",
+  "torch>=2.5.0",
+  "torchaudio>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.12.0"]
+
+[tool.setuptools]
+py-modules = ["minimax_music3_reference_adapter"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["N999"]
+"comfyui_open_rvq/__init__.py" = ["N999"]
