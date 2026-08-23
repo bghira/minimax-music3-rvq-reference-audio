@@ -441,6 +441,22 @@
           "widget": {
             "name": "top_k"
           }
+        },
+        {
+          "localized_name": "mode",
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "localized_name": "continuation_seconds",
+          "name": "continuation_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "continuation_seconds"
+          }
         }
       ],
       "outputs": [
@@ -472,7 +488,9 @@
         299871780,
         5,
         1.5,
-        50
+        50,
+        "reference",
+        30.0
       ]
     },
     {

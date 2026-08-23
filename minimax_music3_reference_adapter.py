@@ -43,6 +43,7 @@ SAMPLE_RATE = 44_100
 DAV_HOP_SAMPLES = 512
 DAV_CHUNK_OVERLAP_SAMPLES = 8_192
 FRAME_RATE = 25
+MAX_AUDIO_FRAMES = 9_000
 LATENT_RATE_NUM = 441
 LATENT_RATE_DEN = 128
 AUDIO_CODE_OFFSET = 151_675
@@ -56,6 +57,18 @@ DEFAULT_REFERENCE_INTERVAL = 5
 
 _SPECIAL_TAG_RE = re.compile(r"<\|([^|]*)\|>")
 _LEADING_TAGS_RE = re.compile(r"^[ \t]*((?:\[[^\]]+\][ \t]*)+)")
+
+
+def continuation_frame_count(reference_frame_count: int, continuation_seconds: float) -> int:
+    """Convert a requested continuation duration to frames within the Music 3 audio-token limit."""
+    if reference_frame_count <= 0:
+        raise ValueError("reference_frame_count must be positive")
+    if reference_frame_count >= MAX_AUDIO_FRAMES:
+        raise ValueError(f"reference audio must contain fewer than {MAX_AUDIO_FRAMES} frames for continuation")
+    if not math.isfinite(continuation_seconds) or continuation_seconds <= 0:
+        raise ValueError("continuation_seconds must be positive and finite")
+    requested_frames = max(1, round(continuation_seconds * FRAME_RATE))
+    return min(requested_frames, MAX_AUDIO_FRAMES - reference_frame_count)
 
 
 @dataclasses.dataclass(frozen=True)

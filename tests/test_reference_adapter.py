@@ -8,6 +8,21 @@ import minimax_music3_reference_adapter as adapter
 
 
 class MiniMaxMusic3ReferenceAdapterTests(unittest.TestCase):
+    def test_continuation_frame_count_uses_remaining_audio_token_budget(self):
+        self.assertEqual(adapter.continuation_frame_count(25, 2.0), 50)
+        self.assertEqual(
+            adapter.continuation_frame_count(adapter.MAX_AUDIO_FRAMES - 10, 2.0),
+            10,
+        )
+
+    def test_continuation_frame_count_rejects_invalid_prefix_or_duration(self):
+        with self.assertRaisesRegex(ValueError, "reference_frame_count must be positive"):
+            adapter.continuation_frame_count(0, 2.0)
+        with self.assertRaisesRegex(ValueError, "fewer than"):
+            adapter.continuation_frame_count(adapter.MAX_AUDIO_FRAMES, 2.0)
+        with self.assertRaisesRegex(ValueError, "positive and finite"):
+            adapter.continuation_frame_count(25, float("nan"))
+
     def test_frame_latent_starts_uses_dav_rate(self):
         starts = adapter.frame_latent_starts(128)
         self.assertEqual(starts[0], 0)
